@@ -12,40 +12,38 @@
     /* colors */
     --primary: #171717;
     --on-primary: #ffffff;
+    --accent: #e0462e;
+    --accent-hover: #c93822;
+    --accent-soft: #fef2f0;
+    --accent-border: rgba(224, 70, 46, 0.22);
+    --accent-gold: #f0c45c;
+    --accent-gold-soft: #fdf6e3;
     --ink: #171717;
-    --body: #4d4d4d;
-    --mute: #888888;
-    --hairline: #ebebeb;
-    --hairline-strong: #a1a1a1;
+    --body: #525252;
+    --mute: #787878;
+    --hairline: #e7e7ea;
+    --hairline-strong: #c8c8ce;
     --canvas: #ffffff;
-    --canvas-soft: #fafafa;
-    --canvas-soft-2: #f5f5f5;
+    --canvas-soft: #f7f7f8;
+    --canvas-soft-2: #efeff1;
     --link: #0070f3;
     --link-deep: #0761d1;
     --link-bg-soft: #d3e5ff;
-    --success: #0070f3;
+    --success: #16a34a;
     --error: #ee0000;
     --error-soft: #f7d4d6;
     --error-deep: #c50000;
     --warning: #f5a623;
     --warning-soft: #ffefcf;
     --warning-deep: #ab570a;
-    --violet: #7928ca;
-    --violet-soft: #d8ccf1;
-    --violet-deep: #4c2889;
-    --cyan: #50e3c2;
-    --cyan-soft: #aaffec;
-    --cyan-deep: #29bc9b;
-    --highlight-pink: #ff0080;
-    --highlight-magenta: #eb367f;
-    --grad-develop-start: #007cf0;
-    --grad-develop-end: #00dfd8;
-    --grad-preview-start: #7928ca;
-    --grad-preview-end: #ff0080;
-    --grad-ship-start: #ff4d4d;
-    --grad-ship-end: #f9cb28;
     --selection-bg: #171717;
     --selection-fg: #f2f2f2;
+
+    /* glass nav surface */
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(23, 23, 23, 0.08);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --shadow-glass: 0 4px 20px -4px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
 
     /* typography */
     --font-sans: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
@@ -59,6 +57,8 @@
     --rounded-md: 8px;
     --rounded-lg: 12px;
     --rounded-xl: 16px;
+    --rounded-2xl: 20px;
+    --rounded-3xl: 24px;
     --rounded-pill-sm: 64px;
     --rounded-pill: 100px;
     --rounded-full: 9999px;
@@ -104,7 +104,7 @@ body {
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
-    background: var(--canvas-soft);
+    background: var(--canvas);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -208,6 +208,23 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 }
 
 /* Marketing-scale pills (100px radius, 16px/500 label, ~48px tall) */
+.btn-accent {
+    background: var(--accent);
+    color: var(--on-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    border-radius: var(--rounded-pill);
+    padding: var(--space-sm) var(--space-lg);
+    box-shadow: 0 1px 2px rgba(224, 70, 46, 0.24), 0 8px 20px -6px rgba(224, 70, 46, 0.36);
+}
+.btn-accent:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(201, 56, 34, 0.28), 0 10px 24px -6px rgba(201, 56, 34, 0.42);
+}
+
 .btn-primary {
     background: var(--primary);
     color: var(--on-primary);
@@ -231,7 +248,7 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
     padding: var(--space-sm) var(--space-lg);
     box-shadow: var(--shadow-ring);
 }
-.btn-secondary:hover { background: var(--canvas-soft-2); }
+.btn-secondary:hover { background: var(--canvas-soft); }
 
 /* Small-scale pills (14px/500 label, ~32px tall) */
 .btn-primary--sm, .btn-secondary--sm {
@@ -310,6 +327,7 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 }
 .badge--mono { font-family: var(--font-mono); }
 .badge--info { background: var(--link-bg-soft); color: var(--link-deep); box-shadow: none; }
+.badge--accent { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-border); }
 
 .banner-pill {
     display: inline-flex;
@@ -397,7 +415,7 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .form-input--sm { height: 32px; }
 .form-input--lg { height: 48px; font-size: 16px; line-height: 24px; }
 
-/* ─── Nav bar — floating glass capsule over the page ─── */
+/* ─── Nav bar — translucent frosted-glass capsule over the page ─── */
 .site-nav {
     position: fixed;
     top: 0;
@@ -417,14 +435,13 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
     justify-content: space-between;
     gap: var(--space-md);
     padding: 0 var(--space-sm) 0 var(--space-lg);
-    background: rgba(23, 23, 23, 0.95);
-    backdrop-filter: blur(16px) saturate(1.4);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
     border-radius: var(--rounded-full);
-    box-shadow: var(--shadow-l5), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-glass), inset 0 0 0 1px var(--glass-border), var(--glass-highlight);
     pointer-events: auto;
 }
-.site-nav ::selection { background: var(--on-primary); color: var(--primary); }
 /* Content clears the fixed capsule; hero bands pull themselves back
    underneath it (immersive) via .band--hero below. */
 body:has(.site-nav) {
@@ -438,7 +455,7 @@ body:has(.site-nav) {
     font-size: 19px;
     font-weight: 600;
     letter-spacing: -0.3px;
-    color: var(--on-primary);
+    color: var(--ink);
     text-decoration: none;
 }
 .site-nav__brand img { width: 26px; height: 26px; }
@@ -448,7 +465,7 @@ body:has(.site-nav) {
     gap: var(--space-xxs);
 }
 .nav-link {
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--body);
     font-size: 15px;
     font-weight: 500;
     line-height: 20px;
@@ -458,8 +475,7 @@ body:has(.site-nav) {
     text-decoration: none;
     transition: color 0.15s ease, background-color 0.15s ease;
 }
-.nav-link:hover { color: var(--on-primary); background: rgba(255, 255, 255, 0.12); }
-/* Nav CTAs invert against the ink capsule */
+.nav-link:hover { color: var(--ink); background: rgba(23, 23, 23, 0.05); }
 .site-nav .nav-cta {
     height: 36px;
     padding: 0 var(--space-md);
@@ -467,10 +483,10 @@ body:has(.site-nav) {
     font-size: 14px;
     margin-left: var(--space-xs);
 }
-.site-nav .nav-cta--primary { background: var(--canvas); color: var(--ink); }
-.site-nav .nav-cta--primary:hover { background: var(--canvas-soft-2); }
-.site-nav .nav-cta--ghost { background: transparent; color: var(--on-primary); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
-.site-nav .nav-cta--ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.site-nav .nav-cta--primary { background: var(--accent); color: var(--on-primary); }
+.site-nav .nav-cta--primary:hover { background: var(--accent-hover); }
+.site-nav .nav-cta--ghost { background: rgba(255, 255, 255, 0.6); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glass-border); }
+.site-nav .nav-cta--ghost:hover { background: rgba(23, 23, 23, 0.05); }
 
 /* ─── Bands (page sections) ─── */
 .band { padding: var(--space-4xl) var(--gutter); }
@@ -499,47 +515,23 @@ body:has(.site-nav) {
     margin: 0 auto;
 }
 
-/* ─── Mesh gradient (hero scale only — see DESIGN.md Do's and Don'ts)
-   Two blob layers drift slowly against each other for a living backdrop.
-   Transform-only animation under a static blur; parent band clips overflow. ─── */
-.mesh-gradient {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+/* ─── Modular Bento Cards (Nucleo-inspired surface system) ─── */
+.bento-card {
+    background: var(--canvas-soft);
+    color: var(--ink);
+    border-radius: var(--rounded-2xl);
+    padding: var(--space-xl);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
-.mesh-gradient::before,
-.mesh-gradient::after {
-    content: '';
-    position: absolute;
-    inset: -25%;
-    filter: blur(48px);
-    will-change: transform;
+.bento-card--dark {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: var(--rounded-3xl);
+    padding: var(--space-2xl);
+    box-shadow: var(--shadow-l5), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
-.mesh-gradient::before {
-    background:
-        radial-gradient(38% 50% at 12% 18%, rgba(0, 124, 240, 0.22) 0%, transparent 100%),
-        radial-gradient(36% 52% at 66% 14%, rgba(121, 40, 202, 0.16) 0%, transparent 100%),
-        radial-gradient(26% 40% at 52% 30%, rgba(249, 203, 40, 0.12) 0%, transparent 100%);
-    animation: mesh-drift-a 26s ease-in-out infinite alternate;
-}
-.mesh-gradient::after {
-    background:
-        radial-gradient(32% 46% at 38% 8%, rgba(0, 223, 216, 0.16) 0%, transparent 100%),
-        radial-gradient(30% 44% at 88% 22%, rgba(255, 0, 128, 0.14) 0%, transparent 100%);
-    animation: mesh-drift-b 34s ease-in-out infinite alternate;
-}
-@keyframes mesh-drift-a {
-    0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-    50%  { transform: translate3d(4%, 3%, 0) scale(1.08) rotate(2deg); }
-    100% { transform: translate3d(-3%, -2%, 0) scale(1.03) rotate(-2deg); }
-}
-@keyframes mesh-drift-b {
-    0%   { transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg); }
-    100% { transform: translate3d(-5%, 4%, 0) scale(1.14) rotate(3deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .mesh-gradient::before, .mesh-gradient::after { animation: none; }
-}
+.bento-card--dark ::selection { background: var(--on-primary); color: var(--primary); }
 
 /* ─── Tables ─── */
 .table {

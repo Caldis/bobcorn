@@ -25,7 +25,7 @@ body {
     line-height: 1.7;
 }
 
-/* ─── Top Bar — same ink glass capsule as the marketing nav ─── */
+/* ─── Top Bar — same translucent frosted-glass capsule as the marketing nav ─── */
 .wiki-topbar {
     position: fixed;
     top: var(--space-sm);
@@ -37,14 +37,12 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0 var(--space-sm) 0 var(--space-lg);
-    background: rgba(23, 23, 23, 0.95);
-    backdrop-filter: blur(16px) saturate(1.4);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
     border-radius: var(--rounded-full);
-    box-shadow: var(--shadow-l5), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-glass), inset 0 0 0 1px var(--glass-border), var(--glass-highlight);
 }
-
-.wiki-topbar ::selection { background: var(--on-primary); color: var(--primary); }
 
 .topbar-left {
     display: flex;
@@ -61,7 +59,7 @@ body {
     font-size: 19px;
     font-weight: 600;
     letter-spacing: -0.3px;
-    color: var(--on-primary);
+    color: var(--ink);
 }
 
 .topbar-back img {
@@ -70,7 +68,7 @@ body {
 }
 
 .topbar-sep {
-    color: rgba(255, 255, 255, 0.3);
+    color: var(--hairline-strong);
     font-size: 16px;
     font-weight: 400;
     user-select: none;
@@ -82,7 +80,7 @@ body {
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--mute);
 }
 
 .topbar-right {
@@ -105,13 +103,13 @@ body {
     background: none;
     font-family: var(--font-mono);
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--body);
     cursor: pointer;
     border-radius: var(--rounded-full);
     transition: color 0.15s, background 0.15s;
 }
 
-.lang-btn:hover { color: var(--on-primary); background: rgba(255, 255, 255, 0.12); }
+.lang-btn:hover { color: var(--ink); background: rgba(23, 23, 23, 0.05); }
 
 .lang-btn svg {
     width: 15px;
@@ -179,11 +177,11 @@ body {
     background: none;
     cursor: pointer;
     border-radius: var(--rounded-full);
-    color: var(--on-primary);
+    color: var(--ink);
     transition: background 0.15s;
 }
 
-.sidebar-toggle:hover { background: rgba(255, 255, 255, 0.12); }
+.sidebar-toggle:hover { background: rgba(23, 23, 23, 0.05); }
 
 .sidebar-toggle svg {
     width: 20px;

@@ -6,7 +6,7 @@
     <title>Bobcorn — Icon Manager & Icon Font Generator for Windows & macOS</title>
     <meta name="description" content="Free, open-source desktop app to organize, manage, and generate icon fonts. Import SVGs, group and search thousands of icons, edit colors, and export to SVG, TTF, WOFF, WOFF2, EOT — all in one click. Available for Windows and macOS.">
     <meta name="keywords" content="Bobcorn, icon manager, icon font generator, SVG icon manager, SVG icon organizer, icon library management, iconfont builder, SVG to font converter, IcoMoon alternative, Fontello alternative, local icon library, desktop icon toolkit, WOFF2 generator, free icon manager, open source icon tool">
-    <meta name="theme-color" content="#fafafa">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://bobcorn.caldis.me/">
     <link rel="icon" type="image/png" href="icon.png">
     <!-- Hreflang -->
@@ -135,26 +135,45 @@
     <style>
         [data-agent-hidden] { display: none !important; }
 
-        /* ─── Hero ─── */
+        /* ─── Hero (Nucleo-inspired clean modular layout) ─── */
         .hero {
-            max-width: 860px;
+            max-width: 820px;
             margin: 0 auto;
             text-align: center;
         }
 
-        .hero .banner-pill { margin-bottom: var(--space-lg); }
+        .hero .banner-pill {
+            margin-bottom: var(--space-lg);
+            background: var(--canvas);
+            box-shadow: var(--shadow-l2), inset 0 0 0 1px var(--hairline);
+        }
+
+        .banner-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: var(--rounded-full);
+            background: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+            flex-shrink: 0;
+        }
 
         .tag {
             font-family: var(--font-mono);
             color: var(--ink);
+            font-weight: 500;
         }
 
-        .hero h1 { margin-bottom: var(--space-lg); }
-        .hero h1 em { font-style: normal; color: var(--mute); }
+        .hero h1 {
+            margin-bottom: var(--space-lg);
+            font-size: clamp(40px, 5.6vw, 60px);
+            line-height: 1.05;
+            letter-spacing: -1.8px;
+        }
+        .hero h1 em { font-style: normal; color: var(--accent); }
 
         .hero-desc {
             color: var(--body);
-            max-width: 560px;
+            max-width: 580px;
             margin: 0 auto var(--space-2xl);
         }
 
@@ -163,15 +182,23 @@
             gap: var(--space-sm);
             justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: var(--space-xl);
+            margin-bottom: var(--space-lg);
         }
 
         .hero-actions svg { width: 16px; height: 16px; }
 
-        .hero-meta {
+        .hero-submeta {
             display: flex;
-            gap: var(--space-lg);
+            align-items: center;
             justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--space-md) var(--space-xl);
+            color: var(--mute);
+        }
+
+        .hero-meta {
+            display: inline-flex;
+            gap: var(--space-md);
             align-items: center;
             color: var(--mute);
         }
@@ -179,20 +206,24 @@
         .hero-meta span { display: inline-flex; align-items: center; gap: var(--space-xxs); }
         .hero-meta svg { width: 14px; height: 14px; }
 
+        .hero-submeta-sep {
+            width: 1px;
+            height: 14px;
+            background: var(--hairline);
+        }
+
         .hero-trusted {
-            margin-top: var(--space-md);
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: var(--space-md);
+            gap: var(--space-sm);
             color: var(--mute);
         }
 
-        .trusted-logos { display: flex; align-items: center; gap: var(--space-lg); }
+        .trusted-logos { display: flex; align-items: center; gap: var(--space-md); }
 
         .trusted-logo {
             display: inline-block;
-            height: 20px;
+            height: 18px;
             background-color: var(--mute);
             -webkit-mask-size: contain; mask-size: contain;
             -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
@@ -200,37 +231,369 @@
         }
 
         .trusted-logo-zte {
-            width: 36px; height: 16px;
+            width: 34px; height: 15px;
             -webkit-mask-image: url('logos/zte.png'); mask-image: url('logos/zte.png');
         }
 
         .trusted-logo-shopee {
-            width: 80px; height: 22px;
+            width: 74px; height: 20px;
             -webkit-mask-image: url('logos/shopee.svg'); mask-image: url('logos/shopee.svg');
         }
 
-        .hero-visual {
-            max-width: 1080px;
-            margin: var(--space-4xl) auto 0;
+        /* ─── Hero 3-Stage Modular Showcase (Organize → Edit → Ship) ─── */
+        .hero-showcase {
+            max-width: var(--page-width);
+            margin: var(--space-3xl) auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-md);
         }
 
-        /* ─── Story sections ─── */
-        .story {
-            display: grid;
-            grid-template-columns: 5fr 7fr;
-            gap: var(--space-4xl);
+        .showcase-card {
+            background: var(--canvas-soft);
+            border-radius: var(--rounded-2xl);
+            padding: var(--space-lg);
+            box-shadow: inset 0 0 0 1px var(--hairline);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-l4), inset 0 0 0 1px var(--hairline-strong);
+        }
+
+        .showcase-card--featured {
+            background: var(--canvas);
+            box-shadow: var(--shadow-l4), inset 0 0 0 1px var(--hairline);
+        }
+
+        .showcase-card__head {
+            display: flex;
             align-items: center;
-            padding: var(--space-5xl) var(--gutter);
+            justify-content: space-between;
+            gap: var(--space-xs);
+        }
+
+        .showcase-card__step {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 16px;
+            color: var(--ink);
+        }
+
+        .showcase-step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 7px;
+            border-radius: var(--rounded-full);
+            background: var(--canvas-soft-2);
+            color: var(--body);
+            font-size: 11px;
+        }
+
+        .showcase-card--featured .showcase-step-num {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .showcase-stage {
+            flex: 1;
+            background: var(--canvas);
+            border-radius: var(--rounded-xl);
+            padding: var(--space-md);
+            box-shadow: inset 0 0 0 1px var(--hairline);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: var(--space-sm);
+            min-height: 224px;
+        }
+
+        .showcase-card--featured .showcase-stage {
+            background: var(--canvas-soft);
+        }
+
+        /* Stage 01: Organize icon tile grid */
+        .showcase-stage--organize {
+            justify-content: flex-start;
+            gap: var(--space-md);
+        }
+
+        .mini-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .mini-pill {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 16px;
+            padding: 3px 9px;
+            border-radius: var(--rounded-full);
+            color: var(--mute);
+            background: var(--canvas-soft);
+        }
+
+        .mini-pill.is-active {
+            background: var(--ink);
+            color: var(--on-primary);
+        }
+
+        .mini-icon-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-xs);
+        }
+
+        .mini-icon-tile {
+            position: relative;
+            min-height: 52px;
+            border-radius: var(--rounded-lg);
+            background: var(--canvas-soft);
+            box-shadow: inset 0 0 0 1px var(--hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .mini-icon-tile svg { width: 20px; height: 20px; }
+
+        .mini-icon-tile.is-selected {
+            background: var(--accent-soft);
+            color: var(--accent);
+            box-shadow: inset 0 0 0 1.5px var(--accent);
+        }
+
+        .mini-icon-tile.is-selected::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 6px;
+            height: 6px;
+            border-radius: var(--rounded-full);
+            background: var(--accent);
+        }
+
+        /* Stage 02: Edit glyph canvas & live color swatches */
+        .glyph-canvas {
+            position: relative;
+            flex: 1;
+            min-height: 146px;
+            border-radius: var(--rounded-lg);
+            background: var(--canvas);
+            box-shadow: inset 0 0 0 1px var(--hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .glyph-canvas::before,
+        .glyph-canvas::after {
+            content: '';
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .glyph-canvas::before {
+            left: 0; right: 0; top: 50%;
+            height: 1px;
+            border-top: 1px dashed var(--hairline);
+        }
+
+        .glyph-canvas::after {
+            top: 0; bottom: 0; left: 50%;
+            width: 1px;
+            border-left: 1px dashed var(--hairline);
+        }
+
+        .glyph-box {
+            position: relative;
+            z-index: 1;
+            width: 84px;
+            height: 84px;
+            border-radius: var(--rounded-lg);
+            box-shadow: inset 0 0 0 1px var(--hairline-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            transition: color 0.18s ease;
+        }
+
+        .glyph-box svg { width: 48px; height: 48px; }
+
+        .glyph-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-xs);
+            padding: 6px var(--space-xs);
+            border-radius: var(--rounded-lg);
+            background: var(--canvas);
+            box-shadow: inset 0 0 0 1px var(--hairline);
+        }
+
+        .swatch-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .swatch-btn {
+            width: 18px;
+            height: 18px;
+            border-radius: var(--rounded-full);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .swatch-btn:hover { transform: scale(1.12); }
+        .swatch-btn.is-active { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 3.5px var(--ink); }
+        .swatch-btn--accent { background: var(--accent); }
+        .swatch-btn--gold { background: var(--accent-gold); }
+        .swatch-btn--ink { background: var(--ink); }
+        .swatch-btn--link { background: var(--link); }
+
+        .swatch-hex {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--body);
+        }
+
+        /* Stage 03: Ship font bundle list */
+        .bundle-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .bundle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-xs);
+            padding: 8px 10px;
+            border-radius: var(--rounded-md);
+            background: var(--canvas-soft);
+            box-shadow: inset 0 0 0 1px var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .bundle-row--primary {
+            background: var(--accent-soft);
+            box-shadow: inset 0 0 0 1px var(--accent-border);
+        }
+
+        .bundle-row__name {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bundle-row__meta {
+            color: var(--mute);
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .bundle-row--primary .bundle-row__meta {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .bundle-code {
+            padding: 8px 10px;
+            border-radius: var(--rounded-md);
+            background: var(--primary);
+            color: var(--on-primary);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 16px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .bundle-code span { color: var(--accent-gold); }
+
+        /* ─── Modular Bento Feature Grid ─── */
+        .bento-section {
             max-width: var(--page-width);
             margin: 0 auto;
+            padding: var(--space-4xl) var(--gutter) var(--space-5xl);
         }
 
-        .story--reverse { grid-template-columns: 7fr 5fr; }
-        .story--reverse .story-visual { order: -1; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: var(--space-lg);
+        }
 
-        .story-content .eyebrow { display: block; margin-bottom: var(--space-md); }
-        .story-content h2 { margin-bottom: var(--space-sm); }
-        .story-content p { color: var(--body); }
+        .bento-span-12 { grid-column: span 12; }
+        .bento-span-7  { grid-column: span 7; }
+        .bento-span-5  { grid-column: span 5; }
+
+        .bento-card {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            overflow: hidden;
+        }
+
+        .bento-card__copy .eyebrow { display: block; margin-bottom: var(--space-xs); color: var(--accent); }
+        .bento-card__copy h2 { margin-bottom: var(--space-xs); }
+        .bento-card__copy p { color: var(--body); max-width: 560px; }
+
+        .bento-card__media {
+            margin-top: auto;
+        }
+
+        .bento-card__media .media-frame {
+            background: var(--canvas);
+            padding: var(--space-xs);
+            border-radius: var(--rounded-xl);
+            box-shadow: var(--shadow-l4), inset 0 0 0 1px var(--hairline);
+        }
+
+        .bento-card__media .media-frame img {
+            border-radius: var(--rounded-lg);
+        }
+
+        .bento-app-overview {
+            padding: var(--space-lg);
+            background: var(--canvas-soft);
+        }
+
+        .bento-formats {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: var(--space-2xl);
+            align-items: center;
+        }
+
+        .bento-card--dark .eyebrow { color: var(--accent-gold); }
+        .bento-card--dark .bento-card__copy p { color: rgba(255, 255, 255, 0.72); }
 
         .story-formats {
             display: flex;
@@ -239,21 +602,35 @@
             margin-top: var(--space-lg);
         }
 
-        /* Polarity-flipped band (#formats) — the page's single depth cue */
-        .band--dark > .story { padding-top: 0; padding-bottom: 0; }
-        .band--dark .eyebrow { color: rgba(255, 255, 255, 0.5); }
-        .band--dark .story-content p { color: rgba(255, 255, 255, 0.72); }
-        .band--dark .badge {
-            background: transparent;
+        .bento-card--dark .badge {
+            background: rgba(255, 255, 255, 0.06);
             color: var(--on-primary);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+        }
+
+        .bento-card--dark .badge--accent {
+            background: var(--accent);
+            color: var(--on-primary);
+            box-shadow: none;
+        }
+
+        .bento-card--dark .media-frame {
+            background: rgba(255, 255, 255, 0.06);
+            padding: var(--space-xs);
+            border-radius: var(--rounded-xl);
+            box-shadow: var(--shadow-l5), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+        }
+
+        .bento-card--dark .media-frame img {
+            border-radius: var(--rounded-lg);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
         }
 
         /* ─── Agent notes (why / alternatives / getting-started / faq / guide) ─── */
         .agent-notes {
             max-width: var(--page-width);
             margin: 0 auto;
-            padding: var(--space-5xl) var(--gutter);
+            padding: var(--space-4xl) var(--gutter);
         }
 
         .agent-notes__intro {
@@ -261,22 +638,47 @@
             margin-bottom: var(--space-2xl);
         }
 
-        .agent-notes .eyebrow { display: block; margin-bottom: var(--space-md); }
+        .agent-notes .eyebrow { display: block; margin-bottom: var(--space-xs); color: var(--accent); }
         .agent-notes h2 { margin-bottom: var(--space-sm); }
         .agent-notes p { color: var(--body); }
         .agent-notes__intro p + p { margin-top: var(--space-md); }
 
-        .comparison-table { border-top: 1px solid var(--hairline); }
-
-        .comparison-table th {
-            width: 26%;
-            background: transparent;
-            vertical-align: top;
-            padding-left: 0;
+        /* Render comparison-table rows as clean 3-up modular cards */
+        .comparison-table { display: block; border: none; }
+        .comparison-table tbody {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-md);
         }
-
-        .comparison-table td { vertical-align: top; padding-right: 0; }
-        .comparison-table tr:last-child th { border-bottom: none; }
+        .comparison-table tr {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            background: var(--canvas-soft);
+            border-radius: var(--rounded-2xl);
+            padding: var(--space-lg);
+            box-shadow: inset 0 0 0 1px var(--hairline);
+        }
+        .comparison-table th {
+            width: auto;
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 24px;
+            letter-spacing: -0.3px;
+            text-transform: none;
+            color: var(--ink);
+        }
+        .comparison-table td {
+            border: none;
+            padding: 0;
+            font-size: 14px;
+            line-height: 22px;
+            color: var(--body);
+        }
 
         .steps-list {
             display: grid;
@@ -290,15 +692,27 @@
             display: flex;
             flex-direction: column;
             gap: var(--space-xs);
+            background: var(--canvas-soft);
+            border-radius: var(--rounded-xl);
+            padding: var(--space-lg);
+            box-shadow: inset 0 0 0 1px var(--hairline);
         }
 
         .steps-list li::before {
             counter-increment: step;
             content: counter(step, decimal-leading-zero);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: flex-start;
+            padding: 2px 8px;
+            margin-bottom: var(--space-xxs);
+            border-radius: var(--rounded-full);
+            background: var(--accent-soft);
             font-family: var(--font-mono);
-            font-size: 12px;
+            font-size: 11px;
             line-height: 16px;
-            color: var(--mute);
+            color: var(--accent);
         }
 
         .steps-list span { color: var(--body); }
@@ -413,10 +827,11 @@
             position: absolute;
             left: 0;
             top: 8px;
-            width: 4px;
-            height: 4px;
+            width: 5px;
+            height: 5px;
             border-radius: var(--rounded-full);
-            background: var(--hairline-strong);
+            background: var(--accent);
+            opacity: 0.7;
         }
 
         /* ─── Footer ─── */
@@ -539,15 +954,13 @@
 
         /* ─── Responsive ─── */
         @media (max-width: 959px) {
-            .story, .story--reverse {
-                grid-template-columns: 1fr;
-                gap: var(--space-2xl);
-                padding: var(--space-4xl) var(--gutter);
-            }
-            .story--reverse .story-visual { order: 0; }
+            .hero-showcase { grid-template-columns: 1fr; }
+            .bento-span-7, .bento-span-5 { grid-column: span 12; }
+            .bento-formats { grid-template-columns: 1fr; gap: var(--space-xl); }
+            .comparison-table tbody { grid-template-columns: 1fr; }
             .steps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .agent-notes, .developer-resources { padding: var(--space-4xl) var(--gutter); }
-            .changelog { padding: var(--space-4xl) var(--gutter); }
+            .bento-section, .agent-notes, .developer-resources { padding: var(--space-3xl) var(--gutter); }
+            .changelog { padding: var(--space-3xl) var(--gutter); }
             .changelog-entry { grid-template-columns: 1fr; gap: var(--space-sm); }
             .changelog-meta { position: static; }
         }
@@ -556,16 +969,12 @@
             .site-nav__links .nav-link:not(:last-child) { display: none; }
             .hero-desc { font-size: 16px; line-height: 24px; }
             .hero-actions { flex-direction: column; align-items: stretch; }
+            .hero-submeta-sep { display: none; }
             .hero-meta { flex-wrap: wrap; gap: var(--space-md); }
-            .hero-visual { margin-top: var(--space-2xl); }
+            .hero-showcase { margin-top: var(--space-2xl); }
+            .bento-card, .bento-card--dark { padding: var(--space-lg); }
             .steps-list, .faq-list { grid-template-columns: 1fr; }
-            .comparison-table th, .comparison-table td {
-                display: block;
-                width: 100%;
-                padding: var(--space-xs) 0;
-            }
-            .comparison-table th { padding-bottom: 0; border-bottom: none; }
-            .story, .agent-notes, .developer-resources, .changelog {
+            .bento-section, .agent-notes, .developer-resources, .changelog {
                 padding-left: var(--space-md);
                 padding-right: var(--space-md);
             }
@@ -836,10 +1245,9 @@
 
         <!-- ─── Hero ─── -->
         <section class="band band--hero">
-            <div class="mesh-gradient" aria-hidden="true"></div>
-
             <div class="hero">
                 <div class="banner-pill reveal">
+                    <span class="banner-dot" aria-hidden="true"></span>
                     <span class="tag" id="versionBadge">v1.19.0</span>
                     <span data-i18n="hero.badge">Open source &middot; MIT License</span>
                 </div>
@@ -851,7 +1259,7 @@
                 </p>
 
                 <div class="hero-actions reveal">
-                    <a id="downloadBtn" href="https://github.com/Caldis/bobcorn/releases/latest" class="btn btn-primary" onclick="gtag('event', 'download_click', { platform: detectPlatform() })">
+                    <a id="downloadBtn" href="https://github.com/Caldis/bobcorn/releases/latest" class="btn btn-accent" onclick="gtag('event', 'download_click', { platform: detectPlatform() })">
                         <span id="downloadLabel">Download</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     </a>
@@ -859,31 +1267,194 @@
                     <a href="https://github.com/Caldis/bobcorn" class="btn btn-secondary" data-i18n="hero.sourceCode">Source Code</a>
                 </div>
 
-                <div class="hero-meta t-caption-mono reveal">
-                    <span>
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
-                        Windows
-                    </span>
-                    <span>
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                        macOS
-                    </span>
-                </div>
-
-                <div class="hero-trusted t-caption-mono reveal">
-                    <span data-i18n="hero.trustedBy">Trusted by</span>
-                    <div class="trusted-logos">
-                        <div class="trusted-logo trusted-logo-zte" role="img" aria-label="ZTE"></div>
-                        <div class="trusted-logo trusted-logo-shopee" role="img" aria-label="Shopee"></div>
+                <div class="hero-submeta t-caption-mono reveal">
+                    <div class="hero-meta">
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                            Windows
+                        </span>
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                            macOS
+                        </span>
+                    </div>
+                    <span class="hero-submeta-sep" aria-hidden="true"></span>
+                    <div class="hero-trusted">
+                        <span data-i18n="hero.trustedBy">Trusted by</span>
+                        <div class="trusted-logos">
+                            <div class="trusted-logo trusted-logo-zte" role="img" aria-label="ZTE"></div>
+                            <div class="trusted-logo trusted-logo-shopee" role="img" aria-label="Shopee"></div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ─── Hero Product Image ─── -->
-            <div class="hero-visual reveal">
-                <div class="media-frame">
-                    <img src="screenshots/main.png" data-screenshot="main.png" alt="Bobcorn — browse and manage thousands of SVG icons with groups, search, and detail panel" loading="eager">
+            <!-- ─── Hero 3-Stage Modular Display Shelf ─── -->
+            <div class="hero-showcase" aria-label="Bobcorn workflow overview: organize, edit, ship">
+                <!-- Stage 01: Organize -->
+                <div class="showcase-card reveal">
+                    <div class="showcase-card__head">
+                        <div class="showcase-card__step">
+                            <span class="showcase-step-num">01</span>
+                            <span>SVG Library</span>
+                        </div>
+                        <span class="badge badge--mono">1,240 SVG</span>
+                    </div>
+                    <div class="showcase-stage showcase-stage--organize">
+                        <div class="mini-pills" aria-hidden="true">
+                            <span class="mini-pill is-active">All</span>
+                            <span class="mini-pill">Interface</span>
+                            <span class="mini-pill">Arrows</span>
+                        </div>
+                        <div class="mini-icon-grid" aria-hidden="true">
+                            <div class="mini-icon-tile is-selected">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                            <div class="mini-icon-tile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            </div>
+                            <div class="mini-icon-tile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <div class="mini-icon-tile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                            </div>
+                            <div class="mini-icon-tile is-selected">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <div class="mini-icon-tile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                            </div>
+                            <div class="mini-icon-tile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <div class="mini-icon-tile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            </div>
+                            <div class="mini-icon-tile">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Stage 02: Edit (featured center card with live swatch preview) -->
+                <div class="showcase-card showcase-card--featured reveal">
+                    <div class="showcase-card__head">
+                        <div class="showcase-card__step">
+                            <span class="showcase-step-num">02</span>
+                            <span>Glyph &amp; Color</span>
+                        </div>
+                        <span class="badge badge--mono badge--accent">U+E01A</span>
+                    </div>
+                    <div class="showcase-stage">
+                        <div class="glyph-canvas">
+                            <div class="glyph-box" id="heroGlyphBox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            </div>
+                        </div>
+                        <div class="glyph-controls">
+                            <div class="swatch-row" role="group" aria-label="Preview glyph color">
+                                <button type="button" class="swatch-btn swatch-btn--accent is-active" data-swatch-token="--accent" data-swatch-hex="#E0462E" aria-label="Vermilion #E0462E"></button>
+                                <button type="button" class="swatch-btn swatch-btn--gold" data-swatch-token="--accent-gold" data-swatch-hex="#F0C45C" aria-label="Gold #F0C45C"></button>
+                                <button type="button" class="swatch-btn swatch-btn--ink" data-swatch-token="--ink" data-swatch-hex="#171717" aria-label="Ink #171717"></button>
+                                <button type="button" class="swatch-btn swatch-btn--link" data-swatch-token="--link" data-swatch-hex="#0070F3" aria-label="Blue #0070F3"></button>
+                            </div>
+                            <span class="swatch-hex" id="heroSwatchHex">#E0462E</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 03: Ship -->
+                <div class="showcase-card reveal">
+                    <div class="showcase-card__head">
+                        <div class="showcase-card__step">
+                            <span class="showcase-step-num">03</span>
+                            <span>Font Bundle</span>
+                        </div>
+                        <span class="badge badge--mono">9 formats</span>
+                    </div>
+                    <div class="showcase-stage">
+                        <div class="bundle-list" aria-hidden="true">
+                            <div class="bundle-row bundle-row--primary">
+                                <span class="bundle-row__name">bobcorn.woff2</span>
+                                <span class="bundle-row__meta">WOFF2 · 14 KB</span>
+                            </div>
+                            <div class="bundle-row">
+                                <span class="bundle-row__name">bobcorn.ttf</span>
+                                <span class="bundle-row__meta">TTF · 32 KB</span>
+                            </div>
+                            <div class="bundle-row">
+                                <span class="bundle-row__name">bobcorn.css</span>
+                                <span class="bundle-row__meta">CSS · SVG</span>
+                            </div>
+                            <div class="bundle-row">
+                                <span class="bundle-row__name">library.icp</span>
+                                <span class="bundle-row__meta">Project</span>
+                            </div>
+                        </div>
+                        <div class="bundle-code" aria-hidden="true">src: <span>url('bobcorn.woff2')</span> format('woff2');</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Modular Bento Features ─── -->
+        <section class="bento-section" id="features">
+            <div class="bento-grid">
+                <!-- Full-width Desktop Workspace Overview -->
+                <div class="bento-card bento-span-12 bento-app-overview reveal">
+                    <div class="bento-card__media">
+                        <div class="media-frame">
+                            <img src="screenshots/main.png" data-screenshot="main.png" alt="Bobcorn — browse and manage thousands of SVG icons with groups, search, and detail panel" loading="eager">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 1: Organize (7 cols) -->
+                <article class="bento-card bento-span-7 reveal">
+                    <div class="bento-card__copy">
+                        <div class="eyebrow" data-i18n="story1.label">Icon Management</div>
+                        <h2 class="t-display-md" data-i18n="story1.title">Select, search, and organize at scale</h2>
+                        <p class="t-body-md" data-i18n="story1.desc">Import thousands of SVG icons in one drag. Multi-select for batch operations&nbsp;&mdash; move to groups, copy, favorite, delete, or export as SVG. Search and filter instantly across your entire library. Dark mode included.</p>
+                    </div>
+                    <div class="bento-card__media">
+                        <div class="media-frame">
+                            <img src="screenshots/select.png" data-screenshot="select.png" alt="Batch select 13 icons with multi-select mode — move, copy, favorite, delete, and export operations" loading="lazy">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Story 3: Groups (5 cols) -->
+                <article class="bento-card bento-span-5 reveal">
+                    <div class="bento-card__copy">
+                        <div class="eyebrow" data-i18n="story3.label">Organization</div>
+                        <h2 class="t-display-md" data-i18n="story3.title">Groups that keep icons in order</h2>
+                        <p class="t-body-md" data-i18n="story3.desc">Move icons between groups in seconds. Create, reorder, and nest groups to match your project structure. Save everything as a .icp project file and pick up exactly where you left off.</p>
+                    </div>
+                    <div class="bento-card__media">
+                        <div class="media-frame">
+                            <img src="screenshots/move.png" data-screenshot="move.png" alt="Move icons to target group — select from accessibility, arrows, automotive, cameraAndPhotos, and more" loading="lazy">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Story 2: Export (polarity-flipped dark Bento card, 12 cols) -->
+                <article class="bento-card--dark bento-span-12 bento-formats reveal" id="formats">
+                    <div class="bento-card__copy">
+                        <div class="eyebrow" data-i18n="story2.label">Font Generation</div>
+                        <h2 class="t-display-lg" data-i18n="story2.title">Every format, one click</h2>
+                        <p class="t-body-lg" data-i18n="story2.desc">Generate production-ready icon fonts from your library. Choose groups, pick formats, set an output path&nbsp;&mdash; Bobcorn handles the rest. CSS, JavaScript, and HTML demo pages are generated alongside your fonts.</p>
+                        <div class="story-formats">
+                            <span class="badge badge--mono badge--accent">.woff2</span><span class="badge badge--mono">.svg</span><span class="badge badge--mono">.ttf</span><span class="badge badge--mono">.woff</span><span class="badge badge--mono">.eot</span><span class="badge badge--mono">.css</span><span class="badge badge--mono">.js</span><span class="badge badge--mono">.html</span><span class="badge badge--mono">.icp</span>
+                        </div>
+                    </div>
+                    <div class="bento-card__media">
+                        <div class="media-frame">
+                            <img src="screenshots/export.png" data-screenshot="export.png" alt="Export dialog — select groups, choose font formats (SVG, TTF, WOFF, WOFF2, EOT), set output path" loading="lazy">
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -941,55 +1512,6 @@
                     </tr>
                 </tbody>
             </table>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- ─── Story 1: Organize ─── -->
-        <section class="story" id="features">
-            <div class="story-content reveal">
-                <div class="eyebrow" data-i18n="story1.label">Icon Management</div>
-                <h2 class="t-display-lg" data-i18n="story1.title">Select, search, and organize at scale</h2>
-                <p class="t-body-lg" data-i18n="story1.desc">Import thousands of SVG icons in one drag. Multi-select for batch operations&nbsp;&mdash; move to groups, copy, favorite, delete, or export as SVG. Search and filter instantly across your entire library. Dark mode included.</p>
-            </div>
-            <div class="story-visual reveal">
-                <div class="media-frame">
-                    <img src="screenshots/select.png" data-screenshot="select.png" alt="Batch select 13 icons with multi-select mode — move, copy, favorite, delete, and export operations" loading="lazy">
-                </div>
-            </div>
-        </section>
-
-        <!-- ─── Story 2: Export (polarity-flipped band) ─── -->
-        <div class="band band--dark">
-            <section class="story story--reverse" id="formats">
-                <div class="story-content reveal">
-                    <div class="eyebrow" data-i18n="story2.label">Font Generation</div>
-                    <h2 class="t-display-lg" data-i18n="story2.title">Every format, one click</h2>
-                    <p class="t-body-lg" data-i18n="story2.desc">Generate production-ready icon fonts from your library. Choose groups, pick formats, set an output path&nbsp;&mdash; Bobcorn handles the rest. CSS, JavaScript, and HTML demo pages are generated alongside your fonts.</p>
-                    <div class="story-formats">
-                        <span class="badge badge--mono">.svg</span><span class="badge badge--mono">.ttf</span><span class="badge badge--mono">.woff</span><span class="badge badge--mono">.woff2</span><span class="badge badge--mono">.eot</span><span class="badge badge--mono">.css</span><span class="badge badge--mono">.js</span><span class="badge badge--mono">.html</span><span class="badge badge--mono">.icp</span>
-                    </div>
-                </div>
-                <div class="story-visual reveal">
-                    <div class="media-frame">
-                        <img src="screenshots/export.png" data-screenshot="export.png" alt="Export dialog — select groups, choose font formats (SVG, TTF, WOFF, WOFF2, EOT), set output path" loading="lazy">
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- ─── Story 3: Groups ─── -->
-        <section class="story">
-            <div class="story-content reveal">
-                <div class="eyebrow" data-i18n="story3.label">Organization</div>
-                <h2 class="t-display-lg" data-i18n="story3.title">Groups that keep icons in order</h2>
-                <p class="t-body-lg" data-i18n="story3.desc">Move icons between groups in seconds. Create, reorder, and nest groups to match your project structure. Save everything as a .icp project file and pick up exactly where you left off.</p>
-            </div>
-            <div class="story-visual reveal">
-                <div class="media-frame">
-                    <img src="screenshots/move.png" data-screenshot="move.png" alt="Move icons to target group — select from accessibility, arrows, automotive, cameraAndPhotos, and more" loading="lazy">
-                </div>
-            </div>
         </section>
 
         <div class="divider"></div>
@@ -1415,11 +1937,27 @@
             .catch(function() {});
     })();
 
+    /* ─── Hero Stage 02: interactive glyph color swatches ─── */
+    (function() {
+        var glyphBox = document.getElementById('heroGlyphBox');
+        var hexLabel = document.getElementById('heroSwatchHex');
+        var swatches = document.querySelectorAll('.swatch-btn[data-swatch-token]');
+        if (!glyphBox || !hexLabel || !swatches.length) return;
+        swatches.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                swatches.forEach(function(b) { b.classList.remove('is-active'); });
+                btn.classList.add('is-active');
+                glyphBox.style.color = 'var(' + btn.getAttribute('data-swatch-token') + ')';
+                hexLabel.textContent = btn.getAttribute('data-swatch-hex');
+            });
+        });
+    })();
+
     /* ─── Reveal animations ─── */
     (function() {
-        var heroEls = document.querySelectorAll('.hero .reveal, .hero-visual.reveal');
+        var heroEls = document.querySelectorAll('.hero .reveal, .hero-showcase .reveal');
         heroEls.forEach(function(el, i) {
-            el.style.transitionDelay = (i * 0.08 + 0.12) + 's';
+            el.style.transitionDelay = (i * 0.06 + 0.08) + 's';
         });
         requestAnimationFrame(function() {
             requestAnimationFrame(function() {
@@ -1430,11 +1968,11 @@
         var observer = new IntersectionObserver(function(entries) {
             entries.forEach(function(entry) {
                 if (entry.isIntersecting) {
-                    var parent = entry.target.closest('.story, .developer-resources, .agent-notes');
+                    var parent = entry.target.closest('.bento-section, .developer-resources, .agent-notes');
                     if (parent) {
                         var siblings = parent.querySelectorAll('.reveal:not(.is-visible)');
                         siblings.forEach(function(sib, i) {
-                            sib.style.transitionDelay = (i * 0.12) + 's';
+                            sib.style.transitionDelay = (i * 0.1) + 's';
                             sib.classList.add('is-visible');
                         });
                         siblings.forEach(function(sib) { observer.unobserve(sib); });
@@ -1444,9 +1982,9 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-        document.querySelectorAll('.story .reveal, .developer-resources .reveal, .agent-notes .reveal, .changelog .reveal').forEach(function(el) {
+        document.querySelectorAll('.bento-section .reveal, .developer-resources .reveal, .agent-notes .reveal, .changelog .reveal').forEach(function(el) {
             observer.observe(el);
         });
 

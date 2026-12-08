@@ -1,44 +1,36 @@
 ---
-version: alpha
+version: 2.0
 name: Bobcorn-website-design
-description: The design specification for the Bobcorn website (docs/ — bobcorn.caldis.me). Adopted from getdesign.md's Vercel design analysis — a stark black-and-ink duet on near-white canvas, broken at hero scale by a multi-color mesh gradient (cyan / blue / magenta / amber) that acts as the entire decorative system, paired with a geometric sans for headlines and a monospaced caption face for technical labels. All website pages MUST follow this spec; implementation mapping is in the "Bobcorn Site Implementation" section at the end.
-source: https://getdesign.md/vercel/design-md
+description: The design specification for the Bobcorn website (docs/ — bobcorn.caldis.me). A clean, modular, Nucleo-inspired light-canvas system built on pure white backgrounds, soft neutral-gray bento surfaces, crisp 1px hairlines, and a single intentional vermilion accent sampled from the Bobcorn app icon (#e0462e), paired with a translucent frosted-glass floating pill navigation bar, Space Grotesk display typography, Geist UI sans, and Geist Mono technical captions. All website pages MUST follow this spec; implementation mapping is in the "Bobcorn Site Implementation" section at the end.
+source: docs/DESIGN.md (v2 — Nucleo-inspired modular refresh)
 
 colors:
   primary: "#171717"
   on-primary: "#ffffff"
+  accent: "#e0462e"
+  accent-hover: "#c93822"
+  accent-soft: "#fef2f0"
+  accent-border: "rgba(224, 70, 46, 0.22)"
+  accent-gold: "#f0c45c"
+  accent-gold-soft: "#fdf6e3"
   ink: "#171717"
-  body: "#4d4d4d"
-  mute: "#888888"
-  hairline: "#ebebeb"
-  hairline-strong: "#a1a1a1"
+  body: "#525252"
+  mute: "#787878"
+  hairline: "#e7e7ea"
+  hairline-strong: "#c8c8ce"
   canvas: "#ffffff"
-  canvas-soft: "#fafafa"
-  canvas-soft-2: "#f5f5f5"
+  canvas-soft: "#f7f7f8"
+  canvas-soft-2: "#efeff1"
   link: "#0070f3"
   link-deep: "#0761d1"
   link-bg-soft: "#d3e5ff"
-  success: "#0070f3"
+  success: "#16a34a"
   error: "#ee0000"
   error-soft: "#f7d4d6"
   error-deep: "#c50000"
   warning: "#f5a623"
   warning-soft: "#ffefcf"
   warning-deep: "#ab570a"
-  violet: "#7928ca"
-  violet-soft: "#d8ccf1"
-  violet-deep: "#4c2889"
-  cyan: "#50e3c2"
-  cyan-soft: "#aaffec"
-  cyan-deep: "#29bc9b"
-  highlight-pink: "#ff0080"
-  highlight-magenta: "#eb367f"
-  gradient-develop-start: "#007cf0"
-  gradient-develop-end: "#00dfd8"
-  gradient-preview-start: "#7928ca"
-  gradient-preview-end: "#ff0080"
-  gradient-ship-start: "#ff4d4d"
-  gradient-ship-end: "#f9cb28"
   selection-bg: "#171717"
   selection-fg: "#f2f2f2"
 
@@ -719,22 +711,20 @@ The brand uses STACKED shadows — multiple small offsets layered to fake natura
 ## Do's and Don'ts
 
 ### Do
-- Reserve `{colors.primary}` (`#171717`) for primary CTAs across the page. Black ink IS the conversion target.
-- Use `{rounded.pill}` 100 px for every marketing-scale CTA and `{rounded.sm}` 6 px for nav-scale buttons. The two pill scales coexist deliberately.
-- Set every headline in `{typography.display-*}` weight 600, sentence-case, often period-terminated. Aggressive negative tracking is part of the voice.
-- Use the brand mesh gradient as atmospheric decoration at hero scale only — never miniaturise it to an icon, never reduce to a single colour.
-- Layer stacked shadows (multiple small offsets with inset hairline) rather than single heavy drops. The brand's elevation is calmer than Material.
-- Cycle page surfaces in `{colors.canvas-soft}` → `{colors.canvas}` → `{colors.primary}` polarity-flipped bands; the dark band IS the depth cue.
-- Set every code block and technical eyebrow in `{typography.code}` / `{typography.caption-mono}`. Mono is the voice of the platform.
+- Use `{colors.accent}` (`#e0462e`, sampled from the Bobcorn app icon cone) as the single intentional brand accent for primary hero conversion CTAs, active workflow highlights, and focal badges; pair with `{colors.primary}` (`#171717`) for secondary ink surfaces and monochrome balance.
+- Use `{rounded.pill}` 100 px for marketing-scale CTAs and `{rounded.xl}` / `20px–24px` for modular bento showcase cards.
+- Set every headline in `{typography.display-*}` weight 600, sentence-case. Tight negative tracking is part of the voice.
+- Let clean white canvas (`#ffffff`) and soft neutral-gray bento modules (`#f7f7f8`) carry the visual structure instead of decorative multi-color background gradients.
+- Layer subtle 1px hairline rings (`rgba(0, 0, 0, 0.06–0.08)`) with soft multi-offset shadows rather than heavy single drop-shadows.
+- Use a single dark bento surface (`{colors.primary}` `#171717`) sparingly as a polarity-flipped depth cue (e.g., the Formats export module).
+- Set every code block, Unicode point, format badge, and technical eyebrow in `{typography.code}` / `{typography.caption-mono}`.
 
 ### Don't
-- Don't introduce a sixth accent colour. The brand operates with ink + gray + the four-pair gradient palette; new accents flatten the voice.
-- Don't render headlines in all-caps. Sentence-case + negative tracking is non-negotiable.
-- Don't drop a single heavy drop-shadow on cards. The brand's elevation is built from stacked small offsets + inset hairline rings.
-- Don't render the brand gradient at icon scale or in a single-colour reduced form. The gradient lives at hero scale only.
-- Don't promote the geometric sans to weight 700. The brand's display ceiling is 600.
-- Don't pair the marketing 100-px pill CTA shape with the 6-px nav radius on the same screen — pick a scale and stay there.
-- Don't set body paragraphs in the mono face. The mono is for code + technical labels only.
+- Don't reintroduce multi-color mesh gradient blobs behind hero sections — let icons, glyph grids, and modular product cards be the visual focus.
+- Don't introduce competing brand accent colors alongside `{colors.accent}` (`#e0462e`); `{colors.accent-gold}` (`#f0c45c`) is reserved strictly for tiny icon/swatch echoes of the popcorn mark.
+- Don't render headlines in all-caps or promote geometric sans to weight 700. The display ceiling is 600.
+- Don't drop heavy Material-style shadows on bento cards.
+- Don't set body paragraphs in the mono face.
 
 ## Bobcorn Site Implementation
 
@@ -783,9 +773,9 @@ Space Grotesk tracking is softer than the Geist values in the spec tables (-1.4p
 2. Compose the page from `site.css` classes; add page-local CSS only for layout that is genuinely unique to that page, and only with `var(--*)` values
 3. Headlines: sentence-case, weight 600, negative tracking (use `.t-display-*`); eyebrows and technical labels: `.t-caption-mono` / `.eyebrow`; never all-caps sans headlines, never weight 700
 3a. Nav / sidebar active state: ink text (500) on a `--canvas-soft-2` pill only. Do NOT add a left-edge indicator bar on a rounded background (the `ex-app-shell-row` example above notwithstanding) — the bar bends around the radius into a bracket shape; this is a settled ruling from user review
-3b. Site-wide header language: a fixed floating capsule polarity-flipped to ink glass (`rgba(23,23,23,.95)` + blur, rounded-full, Level 5 shadow + inner white ring), 60px tall, white brand/links, CTAs inverted to white pills — never a full-width bar, never a light surface. Marketing pages implement it as `.site-nav` (`--nav-h`; hero bands pull underneath via negative top margin; non-hero pages get clearance from `body:has(.site-nav)` padding). The wiki topbar (`.wiki-topbar`) mirrors the same capsule so both surfaces share one header identity. Settled rulings from user review ("沉浸式 + 悬浮"; light capsule rejected as 缺乏冲击力和对比; 透明度上调至 .95; wiki/home header 差异过大 → 统一)
-3d. Every content image sits in `.media-frame`: a `--canvas-soft-2` mat with `--space-sm` padding, `--rounded-xl` outer / `--rounded-md` inner radius, Level 5 shadow + hairline rings on both layers (white-alpha variant inside `.band--dark`). Screenshots with baked-in light backdrops must never sit borderless on the page
-3c. The hero mesh gradient is animated: two blob layers (`.mesh-gradient::before/::after`) drift on 26s/34s alternating transform keyframes under a static blur; disabled under `prefers-reduced-motion`. Keep animation transform-only — never animate filter or background-position
-4. CTAs: black ink pill (`.btn-primary`) for the single conversion target, white pill (`.btn-secondary`) beside it; nav-scale buttons use the 6 px radius scale instead
-5. The mesh gradient appears at hero scale only — never as an icon, never single-color
+3b. Site-wide header language: a fixed floating translucent frosted-glass capsule (`rgba(255, 255, 255, 0.72)` + `backdrop-filter: blur(20px) saturate(1.8)`, `rounded-full`, soft shadow + hairline border + subtle top inner specular highlight), 60px tall, dark ink brand/links (`--ink` / `--body`). Marketing pages implement it as `.site-nav` (`--nav-h`; hero bands pull underneath via negative top margin; non-hero pages get clearance from `body:has(.site-nav)` padding). The wiki topbar (`.wiki-topbar`) mirrors the exact same frosted-glass capsule so both surfaces share one header identity.
+3c. Hero & modular bento system: pure white canvas (`--canvas`), no mesh-gradient backdrop. The homepage hero pairs clean centered typography + vermilion primary CTA (`.btn-accent`) with a 3-column modular workflow showcase (`Organize → Edit → Ship` cards on `--canvas-soft` with 20px radius and subtle 1px hairline rings). Below the fold, feature sections use a Nucleo-inspired modular Bento grid (`.bento-grid` / `.bento-card` / `.bento-card--dark`) instead of alternating full-width story rows.
+3d. Every content screenshot sits inside `.media-frame` (or a Bento card's embedded frame): a `--canvas-soft-2` mat with `--space-sm` padding, `--rounded-xl` outer / `--rounded-md` inner radius, soft elevation + hairline rings on both layers (white-alpha variant inside dark Bento surfaces). Screenshots with baked-in light backdrops must never sit borderless on the page.
+4. CTAs: app-icon vermilion pill (`.btn-accent`) for the single primary conversion target (Download), white pill (`.btn-secondary`) beside it, or black ink pill (`.btn-primary`) on secondary pages.
+5. No decorative mesh gradients. Keep color disciplined: white canvas + neutral gray modules + `#171717` ink + `#e0462e` vermilion accent (with `#f0c45c` gold limited to micro-echoes).
 6. Keep the hard invariants above; run `npm run docs:check` and `npx vitest run test/unit/website-i18n.test.js` before shipping
